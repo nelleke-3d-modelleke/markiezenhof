@@ -1,5 +1,9 @@
 # Markiezenhof, Bergen op Zoom - FreeCAD
 
+<a href="https://nelleke-3d-modelleke.github.io/markiezenhof/"><img src="https://raw.githubusercontent.com/nelleke-3d-modelleke/.github/main/profile/beeld/logo.png" align="right" width="130" alt="Nelleke 3D Modelleke"></a>
+
+**[Vlieg rond dit model in je browser](https://nelleke-3d-modelleke.github.io/markiezenhof/)**
+
 ![markiezenhof](renders/binnenplaats.png)
 
 Laatgotisch stadspaleis (1485-1514, tuingevel 1709, gerestaureerd 1963-87), buitenkant in de huidige toestand.
@@ -39,4 +43,5 @@ De windvaan (`scripts/windvaan.npz` en het bijbehorende onderdeel in model en re
 
 De foto's in `referentie/` zijn niet opgenomen, omdat de rechten bij de makers liggen. Herkomst en licentie van de Commons-foto's staan in `referentie/commons.json`.
 
-De scripts zijn geschreven voor een map `~/Programming/markiezenhof` en een eigen Blender-omgeving in `~/.cache/klussen-render`; pas die paden zo nodig aan.
+## Bijwerken
+Het FreeCAD-bestand in `model/` is de bron. Na een push leest GitHub het opnieuw in en werkt het de [pagina op de site](https://nelleke-3d-modelleke.github.io/markiezenhof/) bij, met de 3D-weergave. De beelden in `renders/` maak je zelf opnieuw met de [tooling](https://github.com/nelleke-3d-modelleke/tooling) (`scene`, daarna `render` of `renders`); FreeCAD en Blender zitten daarin. Let op: `bouw` maakt het model opnieuw uit de scripts en overschrijft wijzigingen die met de hand in FreeCAD zijn gedaan.
