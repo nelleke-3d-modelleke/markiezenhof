@@ -4,7 +4,7 @@ from shapely.geometry import Polygon
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,R+'/lokaal'); from lok import lok
 B=json.load(open(R+'/lokaal/buurt_3dbag.json')); D=[];K=[];I=[]
 for n,o in enumerate(B):
-    if '0748100000007479' in o['id']: print('eigen pand weg'); continue
+    if any(k in o['id'] for k in('0748100000007479','0748100000003724')): print('eigen pand weg'); continue
     v=np.array(o['v']); x,y=lok(v[:,0],v[:,1]); P=np.c_[x,y,v[:,2]-6.4]
     b=o['b']; shells=b if isinstance(b[0][0][0],list) else [b]; vals=o['sem']['values']; vals=vals if isinstance(vals[0],list) else [vals]; sf=[q['type'] for q in o['sem']['surfaces']]
     for sh,va in zip(shells,vals):

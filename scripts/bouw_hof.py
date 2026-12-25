@@ -506,6 +506,8 @@ massa('Bijgebouw',[(64.6,9.4),(68.3,9.9),(66.8,17.4),(63.2,17.1)],4.25,G6); geve
 q=[(63.0,17.35,4.3),(64.5,9.2,4.3),(68.4,9.8,4.9),(66.9,17.6,4.9)]; zet('Bijgebouw - zinken dak',Part.makeSolid(Part.Shell([Part.Face(Part.makePolygon([V(*mm(p)) for p in f]+[V(*mm(f[0]))])) for f in([q[0],q[1],q[2]],[q[0],q[2],q[3]],[(a,b,4.2) for a,b,_ in(q[0],q[1],q[2])],[(a,b,4.2) for a,b,_ in(q[0],q[2],q[3])])+tuple([[q[i],q[(i+1)%4],(*q[(i+1)%4][:2],4.2),(*q[i][:2],4.2)] for i in range(4)])])),'6 Daken/Bakhuis','zink')
 massa('Poortmuur',[(66.8,17.4),(66.7,18.0),(74.3,19.3),(74.4,18.7)],4.9,G6); gevel('Poortmuur',(74.3,19.3),(66.7,18.0),4.9,[(4.6,0,3.0,3.5,'A')],G6,'Poortmuur',zw=2.); MP=vlak((74.3,19.3),(66.7,18.0))[0]; zet('Poortmuur - ezelsrug',_tr(profiel([(-80,4900),(680,4900),(680,4960),(300,5250),(-80,4960)],0,7700),MP),G6,'lijst')
 log('bakhuis')
+# ================================================================ 10. koetshuis
+exec(compile(open(ROOT+'/scripts/koetshuis.py').read(),'koetshuis.py','exec'))
 # ================================================================ poort, nis, baldakijn, putten
 GP='1 Straatvleugel en poort/Poort en nis'; MP=vlak(Ap,Bp)[0]*schuif(2720,0,0); q=[]
 po=bpv(1875,4100,1350,0,True); ni=bpv(520,6980,520,4900,True)
@@ -548,7 +550,7 @@ for e in(-1,1): z_=kwartdraai(pp(paneel(Dp/2-200,5590,6330,5),0,100),-e); z_.tra
 zet('Baldakijn - voet en zuilen',_tr(comp(q+kp),MD),GB,'hardsteen'); zet('Baldakijn - bogen en balustrade',_tr(comp(bl),MD),GB,'zandsteen'); D_=MD*schuif(-650,0,0); zet('Baldakijn - borstwering',_tr(box(-X+195,X-195,-Dp-140,-Dp+140,60,940),MD),GB,'steen1')
 zet('Baldakijn - deur',_tr(pr(BG(750,3160,540,60),260,320).cut([box(x-5,x+5,240,268,0,2500) for x in(-250,250)]+[box(-750,750,240,268,2495,2505)]),D_),GB,'deurblauw'); zet('Baldakijn - deuromlijsting',_tr(pr(BG(930,3340,620,60),-35,60).cut(pr(BG(750,3160,540,-20),-90,120)),D_),GB,'zandsteen')
 def put(x,y): c=V(x*1000,y*1000,0); return comp([octp(1300,538,0,110).translated(c),octp(1080,447,110,200).translated(c),Part.makeCylinder(800,700,c+V(0,0,180)).cut(Part.makeCylinder(600,900,c+V(0,0,250))),Part.makeCylinder(870,130,c+V(0,0,860)).cut(Part.makeCylinder(600,200,c+V(0,0,800))),Part.makeCylinder(840,60,c+V(0,0,480)).cut(Part.makeCylinder(700,80,c+V(0,0,470)))])
-zet('Waterputten',comp([put(9.6,12.6),put(56.5,13.6)]),'8 Terrein','hardsteen'); ij=[]
+zet('Waterputten',comp([put(9.6,12.6),put(56.5,13.6).translated(V(0,0,zt(56.5,13.6)*1000-90))]),'8 Terrein','hardsteen'); ij=[]
 for a in range(4):
     t=a*math.pi/2+.4; P_=[(9600+r*math.cos(t),12600+r*math.sin(t),z) for r,z in((740,980),(740,2350),(640,2680),(420,2900),(210,3080),(90,3350),(30,3700))]; ij+=[buis(p,q,24) for p,q in zip(P_,P_[1:])]+[Part.makeSphere(24,V(*p)) for p in P_]+[Part.makeTorus(120,14,V(9600+590*math.cos(t),12600+590*math.sin(t),2480),V(-math.sin(t),math.cos(t),0))]
 zet('Waterput - smeedwerk',comp(ij+[Part.makeTorus(740,22,V(9600,12600,2300)),Part.makeTorus(230,30,V(9600,12600,2620),V(1,0,0)),buis((8860,12600,2620),(10340,12600,2620),20),buis((9600,12600,2600),(9600,12600,1000),9),Part.makeSphere(75,V(9600,12600,3760)),Part.makeCone(40,4,450,V(9600,12600,3800))]),'8 Terrein','ijzer')
@@ -595,7 +597,7 @@ reeks('Zuil kleine binnenplaats',zuil(2550),ZUK,'5 Woonkwartier/Kleine binnenpla
 for k,(s,m) in BOK.items(): reeks('Boog kleine binnenplaats %d'%k,s,m,'5 Woonkwartier/Kleine binnenplaats','zandsteen')
 log('dakkapellen')
 # ================================================================ vensters plaatsen, massa's uitsnijden, bekleding wegschrijven
-NMV={'K':'Kruisvenster','R':'Kruisvenster met rode korf','H':'Half kruisvenster','L':'Klein venster','G':'Schuifraam tuingevel','T':'Dakkapelvenster','P':'Roedenraam','Z':'Luikvenster','X':'Half venster met zigzagluik','V':'Hoog roedenraam','A':'Boogdeur','Ar':'Boogdeur rood'}
+NMV={'K':'Kruisvenster','R':'Kruisvenster met rode korf','H':'Half kruisvenster','L':'Klein venster','G':'Schuifraam tuingevel','T':'Dakkapelvenster','P':'Roedenraam','Z':'Luikvenster','X':'Half venster met zigzagluik','V':'Hoog roedenraam','A':'Boogdeur','Ar':'Boogdeur rood'}; NMV.update(NMV_X)
 for (ty,w,h),pl_ in sorted(UN.items()):
     for dn,s,kl in venster(ty,w,h):
         if len(s.Faces): reeks('%s %dx%d - %s'%(NMV[ty],w/10,h/10,dn),s,[p for p,_ in pl_],'9 Vensters/%s'%NMV[ty],kl)

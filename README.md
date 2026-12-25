@@ -6,11 +6,11 @@
 
 ![markiezenhof](renders/binnenplaats.png)
 
-Laatgotisch stadspaleis (1485-1514, tuingevel 1709, gerestaureerd 1963-87), buitenkant in de huidige toestand.
+Laatgotisch stadspaleis (1485-1514, tuingevel 1709, gerestaureerd 1963-87), buitenkant in de huidige toestand. Met het Koetshuis (1508-14, Hofstraat 2B, nu West-Brabants Archief), de Hofstraatmuur en de poort ernaast.
 
 - `model/Markiezenhof.FCStd` - model. mm; x = oost (langs de grote zaal), y = noord, z = 0 = NAP + 6,4 m. Oorsprong = zuidwesthoek grote zaal (RD 78449 / 390203), 22,5 graden gedraaid t.o.v. RD.
 - `scripts/bouw.sh` - bouwt alles opnieuw uit `bouw_hof.py` (ca. 35 s; FreeCAD moet draaien). OVERSCHRIJFT het FCStd: document eerst sluiten. Daarna in FreeCAD `exec(open('.../scripts/inkleuren.py').read())`.
-- `scripts/render.sh --camera straat|straat_zuid|binnenplaats|galerij|toren|tuin|tuin_noord|poort|nis|baldakijn|galerij_binnen|spits|windvaan|achterplaats|kleine_plaats|lucht_west|lucht_oost --zon richting,hoogte`; `proef.sh` = meerdere kleine proefrenders naast elkaar.
+- `scripts/render.sh --camera straat|straat_zuid|binnenplaats|galerij|toren|tuin|tuin_noord|poort|nis|baldakijn|galerij_binnen|spits|windvaan|achterplaats|kleine_plaats|lucht_west|lucht_oost|koetshuis|koetshuis_tuin|koetshuis_poort|koetshuis_lucht --zon richting,hoogte`; `proef.sh` = meerdere kleine proefrenders naast elkaar.
 - `scripts/controle_hoogte.py` - vergelijking met de laserhoogtemeting; `scripts/lokaal/` = de meetgegevens (AHN, BAG, luchtfoto) in lokale assen.
 - `scripts/download.py` - foto's en tekeningen van Wikimedia Commons (herkomst en licentie: `referentie/commons.json`). Wacht zolang de server vraagt; niet sneller maken.
 - Vensters, deuren, dakkapellen, zuilen, bogen, ankers en balustrades zijn een keer getekend (`0 Onderdelen`) en als koppeling geplaatst.
@@ -20,13 +20,16 @@ Laatgotisch stadspaleis (1485-1514, tuingevel 1709, gerestaureerd 1963-87), buit
 ## Herkomst maten
 - Omtrek: BAG. Goten, nokken en torens: AHN-laserhoogte (0,5 m raster).
 - Vensters, trapgevels, waterlijsten: opmeting van de Genie uit de 19e eeuw (1:200, reproducties RCE, `referentie/2003192x-2003194x.jpg`), aflezing +-0,15 m. Indeling na de restauratie uit foto's (+-0,3 m).
+- Koetshuis (`scripts/koetshuis.py`): omtrek BAG, dakvlakken uit de laserhoogte; Hofstraatgevel met drie laadluiken teruggerekend uit een [foto uit 1967](https://commons.wikimedia.org/wiki/File:Gebouw_D_(bibliotheek)_vanuit_het_oosten_-_Bergen_op_Zoom_-_20032053_-_RCE.jpg) (RCE, CC BY-SA 4.0); plaats van vensters, poort en kelderkoekoeken uit de plattegronden in [Het Markiezenhof te Bergen op Zoom](https://www.geschiedkundigekringboz.nl/wp-content/uploads/Het-Markiezenhof-te-Bergen-op-Zoom.pdf) (1986); dakkapellen en hijskapel uit luchtfoto's.
 ## Aangenomen of vereenvoudigd
+- Koetshuis: vorm van de vensters en de deur aan de west- en tuinzijde (herbouwd na de brand van 1935, geen foto gevonden), de voorkant van de dakkapellen en de kleur van de luiken. Het losse gebouw tussen Koetshuis en paleis is niet gemodelleerd.
 - Hofstraatzijde (noordmuur galerij), westgevel van de noordelijke straatvleugel aan de Hofstraat, zuidgevel van het bakhuis, oostgevel van het noordelijke keukendeel, muren tegen de buren: vensters geschat.
 - Aantal en plaats van de korfvensters in de galerijmuur aan de straat (7) en de dakkapellen achter.
-- Beelden en maaswerk van balustrades vereenvoudigd; netgewelf volgt het patroon, niet elke rib. Terrein vlak getekend; straatnamen en meubilair ontbreken. Interieur niet gemodelleerd.
+- Beelden en maaswerk van balustrades vereenvoudigd; netgewelf volgt het patroon, niet elke rib. Terrein vlak getekend, behalve de oplopende achterplaats en Hofstraat bij het Koetshuis; straatnamen en meubilair ontbreken. Interieur niet gemodelleerd.
 - Kleine binnenplaats: galerijen open getekend. Tussenlid, bijgebouw, poortmuur, schoorsteenmaten en tuinindeling vereenvoudigd.
 
 ## Vergelijking met de laserhoogte (24-12-2026)
+Koetshuis: mediaan per dakvlak binnen 0,15 m, nok 15,88 m tegen 15,9 m gemeten.
 Mediaan per dakdeel binnen 0,35 m, behalve de zuidelijke traptoren (+0,42 m). De spreiding is groter (80% binnen 0,1-1,3 m), vooral bij dakranden, dakkapellen en smalle torens. Nieuw draaien: `python3 scripts/controle_hoogte.py scripts/lokaal kaart.png`.
 
 ## Renders

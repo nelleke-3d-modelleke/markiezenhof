@@ -3,7 +3,7 @@ Aankleding die NIET in het FreeCAD-model zit: buurpanden (3DBAG), bomen, beplant
 import argparse,json,math,os,bpy,numpy as np
 from mathutils import Vector, Matrix
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAM={'straat':((-31,9.5,1.7),(1,14.6,9.4),52),'straat_zuid':((-8,-41,1.7),(3,-22,7.5),62),'binnenplaats':((31,28,1.7),(10,13,7.6),62),'galerij':((14,12.5,1.7),(18.5,30,7.6),66),'galerij_binnen':((31.5,31.6,1.75),(9,32.2,2.9),62),'toren':((30,12,1.7),(9,26,13),66),'tuin':((57,-17,2.2),(22,-13,6.2),48),'tuin_noord':((49,-18.2,1.8),(33,-3,6.6),62),'achterplaats':((66,31,1.8),(44,9,6.6),50),'kleine_plaats':((4.6,-17.5,1.7),(10.8,-4,7.8),66),'lucht_west':((-45,-50,48),(18,2,4),45),'lucht_oost':((95,-45,55),(26,4,3),42),'poort':((-13,16.5,1.7),(0,18.9,6.4),58),'baldakijn':((14.5,19.5,1.7),(16.9,10,4.3),52),'spits':((-16,8,24),(8,29.65,30.6),22),'nis':((-9,17.4,2.2),(0,18.9,6.0),22),'windvaan':((-4,12,30),(8,29.65,34.6),13)}
+CAM={'koetshuis':((104.5,49.6,3.7),(86,34,6.4),58),'koetshuis_tuin':((103.5,14.5,3.2),(91.,27.,6.3),62),'koetshuis_poort':((68,24.5,4.),(80,29.6,6.6),62),'koetshuis_lucht':((62,70,34),(88,32,6),40),'straat':((-31,9.5,1.7),(1,14.6,9.4),52),'straat_zuid':((-8,-41,1.7),(3,-22,7.5),62),'binnenplaats':((31,28,1.7),(10,13,7.6),62),'galerij':((14,12.5,1.7),(18.5,30,7.6),66),'galerij_binnen':((31.5,31.6,1.75),(9,32.2,2.9),62),'toren':((30,12,1.7),(9,26,13),66),'tuin':((57,-17,2.2),(22,-13,6.2),48),'tuin_noord':((49,-18.2,1.8),(33,-3,6.6),62),'achterplaats':((66,31,2.8),(44,9,6.4),50),'kleine_plaats':((4.6,-17.5,1.7),(10.8,-4,7.8),66),'lucht_west':((-45,-50,48),(18,2,4),45),'lucht_oost':((95,-45,55),(26,4,3),42),'poort':((-13,16.5,1.7),(0,18.9,6.4),58),'baldakijn':((14.5,19.5,1.7),(16.9,10,4.3),52),'spits':((-16,8,24),(8,29.65,30.6),22),'nis':((-9,17.4,2.2),(0,18.9,6.0),22),'windvaan':((-4,12,30),(8,29.65,34.6),13)}
 P=lambda t:tuple(map(float,t.split(',')))
 a=argparse.ArgumentParser(); a.add_argument('--camera',default='straat',choices=CAM); a.add_argument('--pos',type=P); a.add_argument('--doel',type=P); a.add_argument('--hoek',type=float); a.add_argument('--samples',type=int,default=48); a.add_argument('--formaat',default='1400x1000'); a.add_argument('--zon',type=P,default=(235,38)); a.add_argument('--licht',type=float,default=.12); a.add_argument('--kaal',action='store_true'); a.add_argument('--uit'); A=a.parse_args()
 pos,doel,hoek=CAM[A.camera]; pos=A.pos or pos; doel=A.doel or doel; hoek=A.hoek or hoek; rng=np.random.default_rng(7)
@@ -107,13 +107,13 @@ if not A.kaal:
     B=np.load(R+'/scripts/lokaal/buurt.npz'); t,kk,ii=B['t'],B['k'],B['i']; tint=rng.random(int(ii.max())+1); t=t.copy(); g=t[...,2]; lo=np.full(int(ii.max())+1,99.); np.minimum.at(lo,ii,g.min(1)); t[...,2]=np.where(g<lo[ii][:,None]+.4,-.3,g)
     for j,k in enumerate(('gevelb','dakrood','dakplat')):
         q=t[kk==j]; obj('buurt '+k,q.reshape(-1,3),np.arange(len(q)*3).reshape(-1,3),k,attr=tint[ii[kk==j]])
-    boom('plataan',13,4.6,[rot(.3,1.,73.5,33),rot(2.,.9,75,24),rot(4,.8,60,39.5)]); boom('lei',5.2,1.7,[rot(i*1.7,1.,*q) for i,q in enumerate([(30.5+i*4.1,-24.1+i*.62) for i in range(8)])],'blad2',9000)
+    boom('plataan',13,4.6,[rot(.3,1.,72.5,35.5,1.8),rot(2.,.9,91.5,16.5,1.4),rot(4,.8,57,36.2,1.4)]); boom('lei',5.2,1.7,[rot(i*1.7,1.,*q) for i,q in enumerate([(30.5+i*4.1,-24.1+i*.62) for i in range(8)])],'blad2',9000)
     haagje(29,-2.85,52,-2.05,.75,.72,'blad',2600,.035); haagje(30,-22.45,58,-19.45,.75,.72,'blad',2600,.035); haagje(28.2,-4,28.2,-22,.6,.55,'blad',2400,.035); haagje(29,-1.75,52,-.95,.8,.62,'steel',900,.05,0); haagje(29,-1.75,52,-.95,.95,.8,'lavendel',900,.035,.12)
     for x,y in((30,-3.9),(36,-3.7),(45,-3.4),(24.4,-6),(24.4,-11),(24.4,-16),(24.4,-21)):                     # bolboompjes in pot
         v,f=samen([tak((x,y,0),(x,y,.5),.2,.28,12),tak((x,y,.4),(x,y,1.25),.03,.025)]); obj('pot',v,f,'terracotta'); v,f=blaadjes([(x,y,1.6,.42)],3500,.045); obj('bol',v,f,'blad')
-    def lantaarn(x,y):
-        l=[tak((x,y,0),(x,y,.7),.11,.07,10),tak((x,y,.7),(x,y,3.1),.05,.035,10),tak((x,y,3.1),(x,y,3.2),.12,.13,6),tak((x,y,3.62),(x,y,3.9),.24,.03,6),tak((x,y,3.88),(x,y,4.08),.02,.01,6)]; v,f=samen(l); obj('lantaarn',v,f,'zwart'); v,f=tak((x,y,3.2),(x,y,3.62),.13,.21,6); obj('lantaarn glas',v,f,'lamp')
-    for q in((52,-3.6),(40,-3.8),(60,24),(66,20),(-4.2,30),(-4.6,-6)): lantaarn(*q)
+    def lantaarn(x,y,z=0):
+        l=[tak((x,y,z+0),(x,y,z+.7),.11,.07,10),tak((x,y,z+.7),(x,y,z+3.1),.05,.035,10),tak((x,y,z+3.1),(x,y,z+3.2),.12,.13,6),tak((x,y,z+3.62),(x,y,z+3.9),.24,.03,6),tak((x,y,z+3.88),(x,y,z+4.08),.02,.01,6)]; v,f=samen(l); obj('lantaarn',v,f,'zwart'); v,f=tak((x,y,z+3.2),(x,y,z+3.62),.13,.21,6); obj('lantaarn glas',v,f,'lamp')
+    for q in((52,-3.6),(40,-3.8),(60,24,.93),(66,20,1.2),(-4.2,30),(-4.6,-6)): lantaarn(*q)
 # ---------------------------------------------------------------- lucht: Nishita, met wolken in beeld
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; s=nt.nodes.new('ShaderNodeTexSky')
 s.sky_type='NISHITA'; s.sun_elevation=math.radians(A.zon[1]); s.sun_rotation=math.radians(A.zon[0]); s.sun_size=math.radians(.9); s.sun_intensity=.75; s.air_density=1.; s.dust_density=1.2   # kompasrichting: 0=N, 90=O
