@@ -90,13 +90,13 @@ e_=lambda p,t,z:(p[0]-n[0]*t,p[1]-n[1]*t,z); zadel('Hofstraatpoort - dak',e_(PB,
 # ================================================================ oplopend terrein van de achterplaats en het bovenste deel van de Hofstraat [L]
 sys.path.insert(0,ROOT+'/scripts/lokaal') if 'sys' in globals() else __import__('sys').path.insert(0,ROOT+'/scripts/lokaal'); import lok as _lk
 from scipy.ndimage import gaussian_filter,distance_transform_edt
-gx,gy=np.meshgrid(np.arange(42,109.),np.arange(-3,53.)); X_,Y_=_lk.rd(gx,gy); Tk=np.load(ROOT+'/scripts/lokaal/dtm_kh.npy'); ii=((390300-Y_)*2).astype(int); jj=((X_-78480)*2).astype(int); ok=(ii>=0)&(ii<120)&(jj>=0)&(jj<140); tz=np.where(ok,Tk[ii.clip(0,119),jj.clip(0,139)],np.where((X_<78522)&(Y_>390161)&(Y_<390263),_lk.HT(gx,gy),np.nan))-6.4
+gx,gy=np.meshgrid(np.arange(42,109.),np.arange(-23,53.)); X_,Y_=_lk.rd(gx,gy); Tk=np.load(ROOT+'/scripts/lokaal/dtm_kh.npy'); ii=((390300-Y_)*2).astype(int); jj=((X_-78480)*2).astype(int); ok=(ii>=0)&(ii<120)&(jj>=0)&(jj<140); tz=np.where(ok,Tk[ii.clip(0,119),jj.clip(0,139)],np.where((X_<78522)&(Y_>390161)&(Y_<390263),_lk.HT(gx,gy),np.nan))-6.4
 tz=np.where((tz>3)|(tz<-.5),np.nan,tz); id_=distance_transform_edt(np.isnan(tz),return_distances=False,return_indices=True); tz=gaussian_filter(tz[id_[0],id_[1]],1.3); w_=np.clip((gx-42)/9,0,1); w_=w_*w_*(3-2*w_); tz=.09+(np.maximum(tz,.1)-.09)*w_
-TV=Polygon([(42.02,4),(51,4),(69.4,6.2),(69.6,2),(108,2),(108,52),(60,52),(42.02,46)]); per={'keien':[],'gras':[]}
-def zt(x,y): i=min(max(y+3,0),54.999); j=min(max(x-42,0),65.999); a,b=int(i),int(j); f,g=i-a,j-b; return (tz[a,b]*(1-f)+tz[a+1,b]*f)*(1-g)+(tz[a,b+1]*(1-f)+tz[a+1,b+1]*f)*g
-gr=Polygon([(62.5,29.5),(75.5,33.5),(75.3,39.3),(64.5,37.9),(53,36.7),(52,34.2)]).union(Polygon([(84.5,22.5),(107,31),(107,3),(71,3),(71,6),(84,11)]))      # gazons [O]
+TV=Polygon([(42.02,4),(51,4),(69.4,6.2),(69.6,2),(61.85,1.35),(61.85,-5.65),(70.3,-5.65),(73.2,-18.8),(74,-21.5),(86,-18),(108,-14),(108,52),(60,52),(42.02,46)]); per={'keien':[],'gras':[]}
+def zt(x,y): i=min(max(y+23,0),74.999); j=min(max(x-42,0),65.999); a,b=int(i),int(j); f,g=i-a,j-b; return (tz[a,b]*(1-f)+tz[a+1,b]*f)*(1-g)+(tz[a,b+1]*(1-f)+tz[a+1,b+1]*f)*g
+gr=Polygon([(62.5,29.5),(75.5,33.5),(75.3,39.3),(64.5,37.9),(53,36.7),(52,34.2)]).union(shapely.union_all([Polygon([(88.9, 0.3), (100.0, 2.2), (100.6, -8.1), (89.6, -13.5)]).buffer(0),Polygon([(84.3, 15.4), (88.5, 3.4), (99.5, 5.6), (98.9, 15.3), (89.4, 22.5)]).buffer(0)]))      # gazons [O]
 for j in range(42,108):
-    for i in range(-3,52):
+    for i in range(-23,52):
         c_=sbox(j,i,j+1,i+1).intersection(TV)
         for kl,g_ in(('gras',c_.intersection(gr)),('keien',c_.difference(gr))):
             for p in getattr(g_,'geoms',[g_]):

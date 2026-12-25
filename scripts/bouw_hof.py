@@ -504,10 +504,11 @@ vrijgevel('Bakhuis traptoren voorgevel',bk(a0+3.3,BB+3),bk(a0,BB+3),1.65,8.6,.35
 zadel('Dak bakhuis traptoren',c3(a0-.15,BB+2.7,8.5),c3(a0-.15,BB/2+.6,8.5),c3(a0+3.45,BB+2.7,8.5),c3(a0+3.45,BB/2+.6,8.5),c3(a0+1.65,BB+2.7,11.2),c3(a0+1.65,BB/2+.6,11.2),'lei','6 Daken/Bakhuis')
 massa('Bijgebouw',[(64.6,9.4),(68.3,9.9),(66.8,17.4),(63.2,17.1)],4.25,G6); gevel('Bijgebouw west',(63.2,17.1),(64.6,9.4),4.25,[],G6,'Bijgebouw',zw=0,spek=False,plint=0); gevel('Bijgebouw noord',(66.8,17.4),(63.2,17.1),4.25,[],G6,'Bijgebouw',zw=0,spek=False,plint=0)
 q=[(63.0,17.35,4.3),(64.5,9.2,4.3),(68.4,9.8,4.9),(66.9,17.6,4.9)]; zet('Bijgebouw - zinken dak',Part.makeSolid(Part.Shell([Part.Face(Part.makePolygon([V(*mm(p)) for p in f]+[V(*mm(f[0]))])) for f in([q[0],q[1],q[2]],[q[0],q[2],q[3]],[(a,b,4.2) for a,b,_ in(q[0],q[1],q[2])],[(a,b,4.2) for a,b,_ in(q[0],q[2],q[3])])+tuple([[q[i],q[(i+1)%4],(*q[(i+1)%4][:2],4.2),(*q[i][:2],4.2)] for i in range(4)])])),'6 Daken/Bakhuis','zink')
-massa('Poortmuur',[(66.8,17.4),(66.7,18.0),(74.3,19.3),(74.4,18.7)],4.9,G6); gevel('Poortmuur',(74.3,19.3),(66.7,18.0),4.9,[(4.6,0,3.0,3.5,'A')],G6,'Poortmuur',zw=2.); MP=vlak((74.3,19.3),(66.7,18.0))[0]; zet('Poortmuur - ezelsrug',_tr(profiel([(-80,4900),(680,4900),(680,4960),(300,5250),(-80,4960)],0,7700),MP),G6,'lijst')
+massa('Poortmuur',[(66.8,17.4),(66.7,18.0),(72.7,19.03),(72.8,18.43)],4.9,G6); gevel('Poortmuur',(72.7,19.03),(66.7,18.0),4.9,[(3.0,0,3.0,3.9,'A')],G6,'Poortmuur',zw=2.); MP=vlak((72.7,19.03),(66.7,18.0))[0]; zet('Poortmuur - ezelsrug',_tr(profiel([(-80,4900),(680,4900),(680,4960),(300,5250),(-80,4960)],0,6080),MP),G6,'lijst')
 log('bakhuis')
 # ================================================================ 10. koetshuis
 exec(compile(open(ROOT+'/scripts/koetshuis.py').read(),'koetshuis.py','exec'))
+exec(compile(open(ROOT+'/scripts/bibliotheek.py').read(),'bibliotheek.py','exec'))
 # ================================================================ poort, nis, baldakijn, putten
 GP='1 Straatvleugel en poort/Poort en nis'; MP=vlak(Ap,Bp)[0]*schuif(2720,0,0); q=[]
 po=bpv(1875,4100,1350,0,True); ni=bpv(520,6980,520,4900,True)
@@ -618,12 +619,6 @@ bv=comp([box(-450,450,-450,450,0,250),box(-330,330,-330,330,250,1150),box(-420,4
 mesh('Tuin - verguld fonteinbeeld',maria_staand(1300,False),T,'goud',[schuif(54800,-13600,900)]); zet('Tuin - fonteinschaal',Part.makeCone(120,470,170,V(54800,-13600,2190)),T,'goud'); zet('Tuin - fonteinvoet',Part.makeCone(480,260,700,V(54800,-13600,200)),T,'hardsteen')
 def haag(p,b=700,h=700): return comp([_tr(box(0,vlak(a,c)[1],0,b,0,h),vlak(a,c)[0]) for a,c in zip(p,p[1:])])
 zet('Tuin - buxushagen',haag([(29,-3.2),(52,-2.4)]).fuse(haag([(30,-22.8),(58,-19.8)])),T,'gras'); zet('Tuinmuur',_tr(box(0,40000,-0,450,0,2900).fuse(profiel([(-60,2900),(510,2900),(225,3150)],0,40000)),vlak((62.5,-21.0),(25.4,-26.6))[0]).common(box(25450,62500,-40000,0,0,9000)),T,'rbakmuur')
-MTR=vlak((62.5,1.0),(62.5,-21.0)); L=22000; M_=vlak((62.5,-21.0),(62.5,1.0))[0]; MW_=vlak((62.5,1.0),(62.5,-21.0))[0]; nis=pr(BG(1300,2750,1250,300),-10,900); nis.translate(V(L/2,0,0)); w_=box(0,L,0,1100,0,3300).cut(nis)
-zet('Terrasmuur - kern en nis',_tr(w_,MW_),T,'bakvoeg'); bekleed(assen(MW_),sbox(0,0,L,3300).difference(shapely.affinity.translate(Polygon([(p.x,p.z) for p in BG(1300,2750,1250,300).discretize(60)]),L/2,0)),rijen(0,False),T)
-nb_=7; bb=L/nb_; zet('Terrasmuur - pijlers en lijsten',_tr(comp([box(i*bb-280,i*bb+280,-90,300,0,4300) for i in range(nb_+1)]+[box(0,L,-120,320,3200,3400),box(0,L,-60,260,4100,4230)]),MW_),T,'hardsteen'); bal=draai([(60,0),(70,40),(45,120),(95,280),(50,520),(45,600),(70,690)]); reeks('Terrasmuur - baluster',bal,[MW_*schuif(i*bb+280+(bb-560)*(k+.5)/9,110,3400) for i in range(nb_) for k in range(9)],T,'hardsteen'); reeks('Terrasmuur - tuinvaas',draai([(150,0),(90,120),(260,330),(290,520),(200,560),(60,700)]),[MW_*schuif(i*bb,100,4300) for i in range(nb_+1)],T,'hardsteen')
-zet('Terras',box(62600,70000,-21000,1000,0,3290).cut(box(62600,63650,-22000,2000,-10,9000)),T,'bestrating')
-for (g,kl),l in sorted(BUF.items()):
-    if g==T: mesh('Terrasmuur - %s'%kl,np.concatenate(l),T,kl)
 # controle: DUBBEL = bekledingen die in hetzelfde vlak over elkaar liggen (geeft zwarte vlekken)
 _dub=[]
 for i_,(a_,p_) in enumerate(VLK):
