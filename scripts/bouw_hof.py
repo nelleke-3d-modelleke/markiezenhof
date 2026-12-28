@@ -589,9 +589,10 @@ m=KAP['vaan']; reeks('Vaantje op schoorsteen',comp([buis((sx*380,sy*380,0),(0,0,
 # nokken, pirons, goten
 for g in sorted({g for *_,g in NOK}): zet('Nokken en hoekkepers - '+g.split('/')[-1],comp([buis(mm(a),mm(b),75) for a,b,gg in NOK if gg==g and math.dist(a,b)>.2]),g,'pan' if 0 else 'lood')
 zet('Pirons',comp([s for x,y,z in PIR for s in(buis((x,y,z-100),(x,y,z+900),20),Part.makeSphere(90,V(x,y,z+450)))]),KL,'lood')
-go=[]; pg_=[]
-for A,B,z,pu_ in(((.2,34.8),(.2,ya+2.8),ZN,(6.9,)),((.2,ya-2.8),(.2,10.2),ZN,(4.9,)),((6.5,10.3),(6.5,ya-3),ZN,(5.4,)),((6.5,ya+3),(6.5,27.3),ZN,(.35,)),((21.1,10.2),(6.6,10.2),ZZ,(.3,14.2)),((34.3,10.1),(21.6,10.1),ZB,(4.0,)),((43,-.4),(43,13.2),ZK,(5.8,13.3)),((-.2,-.2),(-1.85,-22),6.6,(.4,)),((13.65,-4.4),(13.65,-17.3),ZW_,()),((.3,-30.1),(1.0,-35.0),9.7,(4.7,)),(bk(LB-.5,BB),bk(.5,BB),ZH,(.6,10.2,17.9)),(bk(.5,0),bk(LB-.5,0),ZH,(8,))):
-    M,L,_=vlak(A,B); go.append(_tr(box(0,L,-330,-130,z*1000-240,z*1000-90).cut(box(20,L-20,-310,-150,z*1000-215,z*1000)),M)); pg_+=[_tr(comp([buis((u*1000,-120,250),(u*1000,-120,z*1000-200),48),box(u*1000-110,u*1000+110,-220,-20,z*1000-420,z*1000-200)]),M) for u in pu_]
+go=[]; pg_=[]; bg_=[]                             # hoogten ZN, ZB enz. van de vleugels zelf: koetshuis.py en bibliotheek.py mogen die namen niet hergebruiken
+for A,B,z,pu_ in(((.2,34.8),(.2,ya+2.8),ZN,(6.9,)),((.2,ya-2.8),(.2,10.2),ZN,(4.9,)),((6.5,10.3),(6.5,ya-3),ZN,(5.4,)),((6.5,ya+3),(6.5,27.3),ZN,(.35,)),((21.1,10.2),(6.6,10.2),ZZ,(.3,14.2)),((34.3,10.1),(21.6,10.1),ZB,(4.7,)),((43,-.4),(43,13.2),ZK,(5.8,13.3)),((-.2,-.2),(-1.85,-22),6.6,(.4,)),((13.65,-4.4),(13.65,-17.3),ZW_,()),((.3,-30.1),(1.0,-35.0),9.7,(4.7,)),(bk(LB-.5,BB),bk(.5,BB),ZH,(.6,10.2,17.9)),(bk(.5,0),bk(LB-.5,0),ZH,(8,))):
+    M,L,_=vlak(A,B); go.append(_tr(box(0,L,-330,-130,z*1000-240,z*1000-90).cut(box(20,L-20,-310,-150,z*1000-215,z*1000)),M)); pg_+=[_tr(comp([buis((u*1000,-120,250),(u*1000,-120,z*1000-200),48),box(u*1000-110,u*1000+110,-220,-20,z*1000-420,z*1000-200)]),M) for u in pu_]; bg_+=[M*schuif(x,0,z*1000-240) for x in np.linspace(250,L-250,max(2,round(L/1300)+1))]
+reeks('Gootbeugel',comp([box(-14,14,-338,0,-18,0),box(-14,14,-338,-330,0,150),box(-14,14,-12,2,-260,0),staaf((0,-300,-14),(0,-6,-240),22,12)]),bg_,'6 Daken/Goten en regenpijpen','ijzer')
 zet('Goten',comp(go),'6 Daken/Goten en regenpijpen','lood'); zet('Regenpijpen',comp(pg_),'6 Daken/Goten en regenpijpen','lood')
 reeks('Muuranker',comp([box(-22,22,-40,5,-420,420),box(-45,45,-34,5,-20,20)]),ANK,'9 Muurankers','ijzer')
 reeks('Zuil kleine binnenplaats',zuil(2550),ZUK,'5 Woonkwartier/Kleine binnenplaats','zuilsteen')

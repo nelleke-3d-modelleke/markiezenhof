@@ -46,9 +46,9 @@ zet('Bibliotheek - kroonlijst',comp(kr),G1,'wit')
 i_=(ZF-ZE)/HB; e0=-.05; ze=ZE+HB*e0; g_=[(e0,e0),(LS-e0,e0),(LS-e0,LD-e0),(e0,LD-e0)]; t_=[(i_,i_),(LS-i_,i_),(LS-i_,LD-i_),(i_,LD-i_)]; ond=[b3(*p,ze) for p in g_]; bov=[b3(*p,ZF) for p in t_]; D1=GB+'/Dak leeszaal'
 zet('Bibliotheek - kap',lichaam([ond[::-1],bov]+[[ond[i],ond[(i+1)%4],bov[(i+1)%4],bov[i]] for i in range(4)]),D1,'leidonker')
 # noordvleugel: nok 12,9 m, helling 1,6 [L]
-DW,DO=7.5,14.45; DM=(DW+DO)/2; ZN,HN=12.9,1.6; SN=-18.7; zB=lambda d:ZN-HN*abs(d-DM); sA=lambda z:(z-ZE)/HB; dA=DM-(ZN-ZE)/HN; dB=DM+(ZN-ZE)/HN; sK=sA(ZN)
+DW,DO=7.5,14.45; DM=(DW+DO)/2; ZNb,HN=12.9,1.6; SN=-18.7; zB=lambda d:ZNb-HN*abs(d-DM); sA=lambda z:(z-ZE)/HB; dA=DM-(ZNb-ZE)/HN; dB=DM+(ZNb-ZE)/HN; sK=sA(ZNb)
 for i in range(3): dakvlak([ond[i],ond[(i+1)%4],bov[(i+1)%4],bov[i]],'lei',D1)
-dakvlak([ond[3],b3(e0,dB,ze),b3(sK,DM,ZN),b3(e0,dA,ze),ond[0],bov[0],bov[3]],'lei',D1)
+dakvlak([ond[3],b3(e0,dB,ze),b3(sK,DM,ZNb),b3(e0,dA,ze),ond[0],bov[0],bov[3]],'lei',D1)
 zet('Bibliotheek - plat dak',prisma([mm(p[:2]) for p in bov],ZF*1000,ZF*1000+25),D1,'leidonker'); rol=[buis(tuple(c*1000 for c in bov[i]),tuple(c*1000 for c in bov[(i+1)%4]),75) for i in range(4)]+[buis(tuple(c*1000 for c in ond[i]),tuple(c*1000 for c in bov[i]),55) for i in range(4)]; zet('Bibliotheek - loden randen',comp(rol),D1,'lood')
 pir=draai([(150,0),(150,120),(70,170),(60,380),(110,430),(150,520),(120,640),(40,720),(20,860)]); reeks('Bibliotheek - dakpiron',pir,[V_ for V_ in [schuif(*[c*1000 for c in p]) for p in bov]],D1,'lood')
 dv=[(5.,5.6,.22,.5),(10.6,6.1,.28,.6),(7.,8.8,.16,.4),(11.4,5.3,.12,.5)]; zet('Bibliotheek - dakdoorvoeren',comp([Part.makeCylinder(r*1000,h*1000,V(*mm(b3(s,d,ZF)))) for s,d,r,h in dv]),D1,'lood'); m_=vlak(bh(7.,9.),bh(8.2,9.))[0]; zet('Bibliotheek - dakluik',_tr(box(0,1200,-900,0,ZF*1000,ZF*1000+180),m_),D1,'zink')
@@ -60,15 +60,15 @@ li=Polygon([(-w*1000-90,z1*1000-10)]+[(x,z) for x,z in bg(w+.09,z1+.0,.2)][::-1]
 reeks('Bibliotheek dakkapel - front',pp(fr.difference(op),580,760).fuse([box(-w*1000-60,w*1000+60,540,700,z0*1000-60,z0*1000)]),MD,GD,'wit'); reeks('Bibliotheek dakkapel - lijst',pp(li,500,640),MD,GD,'wit'); reeks('Bibliotheek dakkapel - raam',ra,MD,GD,'wit'); reeks('Bibliotheek dakkapel - glas',pp(op,682,688),MD,GD,'glas')
 reeks('Bibliotheek dakkapel - lood',pp(Polygon([(-w*1000+20,9400),(w*1000-20,9400)]+[(x,z+12) for x,z in bg(w+.03,z1,.17)]),700,2700).cut(wg),MD,GD,'lood')
 # ---------------------------------------------------------------- noordvleugel
-G2=GB+'/Noordvleugel'; ZB=zB(DW); massa('Noordvleugel',[bh(SN+.05,DW),bh(0,DW),bh(0,DO),bh(SN+.05,DO)],ZB,G2); D2=GB+'/Dak noordvleugel'
-MB=gevel('Noordvleugel oost',bh(0,DO),bh(SN,DO),ZB,[(u,2.5,1.35,2.3,'K') for u in(2.4,6.2,9.6,13.,16.4)],G2,'Noordvleugel',zw=2.2,anker=[(4.3,6.3),(7.9,6.3),(11.3,6.3),(14.7,6.3)])      # [A]
-MV=gevel('Noordvleugel west',bh(SN,DW),bh(0,DW),ZB,[(3.2,2.5,1.35,2.2,'K'),(8.4,1.25,1.2,2.4,'A'),(12.2,2.5,1.35,2.2,'K')],G2,'Noordvleugel',zw=2.2)      # [A]
-u0=(DO-DW)/2; vrijgevel('Noordvleugel topgevel',bh(SN,DO),bh(SN,DW),u0,ZB-.1,.4,14.0,9,G2,[(0,0),(2*u0,0),(2*u0,ZB),(u0,ZN),(0,ZB)],[(u0,8.6,1.35,1.6,'K'),(1.7,2.6,1.3,2.2,'K'),(5.3,2.6,1.3,2.2,'K')],d=.5,zw=2.2,doel='Noordvleugel')      # [O] venster in de top
-o_=.18; s0=SN+.5; ew,eo=b3,b3; W1=[b3(s0,DW-o_,zB(DW-o_)),b3(0,DW-o_,zB(DW-o_)),b3(0,dA,ZE),b3(sK,DM,ZN),b3(s0,DM,ZN)]; O1=[b3(s0,DO+o_,zB(DO+o_)),b3(0,DO+o_,zB(DO+o_)),b3(0,dB,ZE),b3(sK,DM,ZN),b3(s0,DM,ZN)]
-n1=lambda s:[b3(s,DW-o_,zB(DW-o_)),b3(s,DO+o_,zB(DO+o_)),b3(s,DM,ZN)]; a1,a2=n1(s0),n1(sK); zet('Noordvleugel - kap',lichaam([a1,a2[::-1],[a1[0],a2[0],a2[1],a1[1]],[a1[1],a2[1],a2[2],a1[2]],[a1[2],a2[2],a2[0],a1[0]]]).cut(prisma([mm(bh(.02,DW-1)),mm(bh(5,DW-1)),mm(bh(5,DO+1)),mm(bh(.02,DO+1))],0,ZE*1000)),D2,'pan')
+G2=GB+'/Noordvleugel'; ZBb=zB(DW); massa('Noordvleugel',[bh(SN+.05,DW),bh(0,DW),bh(0,DO),bh(SN+.05,DO)],ZBb,G2); D2=GB+'/Dak noordvleugel'
+MB=gevel('Noordvleugel oost',bh(0,DO),bh(SN,DO),ZBb,[(u,2.5,1.35,2.3,'K') for u in(2.4,6.2,9.6,13.,16.4)],G2,'Noordvleugel',zw=2.2,anker=[(4.3,6.3),(7.9,6.3),(11.3,6.3),(14.7,6.3)])      # [A]
+MV=gevel('Noordvleugel west',bh(SN,DW),bh(0,DW),ZBb,[(3.2,2.5,1.35,2.2,'K'),(8.4,1.25,1.2,2.4,'A'),(12.2,2.5,1.35,2.2,'K')],G2,'Noordvleugel',zw=2.2)      # [A]
+u0=(DO-DW)/2; vrijgevel('Noordvleugel topgevel',bh(SN,DO),bh(SN,DW),u0,ZBb-.1,.4,14.0,9,G2,[(0,0),(2*u0,0),(2*u0,ZBb),(u0,ZNb),(0,ZBb)],[(u0,8.6,1.35,1.6,'K'),(1.7,2.6,1.3,2.2,'K'),(5.3,2.6,1.3,2.2,'K')],d=.5,zw=2.2,doel='Noordvleugel')      # [O] venster in de top
+o_=.18; s0=SN+.5; ew,eo=b3,b3; W1=[b3(s0,DW-o_,zB(DW-o_)),b3(0,DW-o_,zB(DW-o_)),b3(0,dA,ZE),b3(sK,DM,ZNb),b3(s0,DM,ZNb)]; O1=[b3(s0,DO+o_,zB(DO+o_)),b3(0,DO+o_,zB(DO+o_)),b3(0,dB,ZE),b3(sK,DM,ZNb),b3(s0,DM,ZNb)]
+n1=lambda s:[b3(s,DW-o_,zB(DW-o_)),b3(s,DO+o_,zB(DO+o_)),b3(s,DM,ZNb)]; a1,a2=n1(s0),n1(sK); zet('Noordvleugel - kap',lichaam([a1,a2[::-1],[a1[0],a2[0],a2[1],a1[1]],[a1[1],a2[1],a2[2],a1[2]],[a1[2],a2[2],a2[0],a1[0]]]).cut(prisma([mm(bh(.02,DW-1)),mm(bh(5,DW-1)),mm(bh(5,DO+1)),mm(bh(.02,DO+1))],0,ZE*1000)),D2,'pan')
 as_,P=pvl(W1); golf(as_,P,D2); as_,P=pvl(O1); KU=[2.3+0,7.5,12.7]; KB=[16.6,11.4,6.2]                    # drie pannenkapellen op het oostschild [O]
-golf(as_,P,D2); zet('Noordvleugel - vorsten',comp(vorst(b3(s0,DM,ZN+.02),b3(sK,DM,ZN+.02))),D2,'pan1')
-for M,L in((MB,-SN),(MV,-SN)): zet('Noordvleugel - goot %s'%('oost' if M is MB else 'west'),_tr(comp([profiel([(-330,ZB*1000-60),(-330,ZB*1000-180),(-20,ZB*1000-180),(-20,ZB*1000-165),(-315,ZB*1000-165),(-315,ZB*1000-60)],20 if M is MB else 0,L*1000-(0 if M is MB else 2600))]+[buis((u*1000,-90,1200),(u*1000,-90,ZB*1000-170),45) for u in((.7,L-.8) if M is MB else (1.,))]),M),D2,'zink')
+golf(as_,P,D2); zet('Noordvleugel - vorsten',comp(vorst(b3(s0,DM,ZNb+.02),b3(sK,DM,ZNb+.02))),D2,'pan1')
+for M,L in((MB,-SN),(MV,-SN)): zet('Noordvleugel - goot %s'%('oost' if M is MB else 'west'),_tr(comp([profiel([(-330,ZBb*1000-60),(-330,ZBb*1000-180),(-20,ZBb*1000-180),(-20,ZBb*1000-165),(-315,ZBb*1000-165),(-315,ZBb*1000-60)],20 if M is MB else 0,L*1000-(0 if M is MB else 2600))]+[buis((u*1000,-90,1200),(u*1000,-90,ZBb*1000-170),45) for u in((.7,L-.8) if M is MB else (1.,))]),M),D2,'zink')
 y1,y2=1.15,2.75; za=zB(DO-y1)*1000; zb=zB(DO-y2)*1000; ka=Part.Face(Part.makePolygon([V(-560,y*1000,z) for y,z in((y1,za-60),(y1,za+930),(y2+.35,zb+90),(y2+.35,zb-60),(y1,za-60))])).extrude(V(1120,0,0)); kd=Part.Face(Part.makePolygon([V(-680,y*1000,z) for y,z in((y1-.18,za+890),(y1-.18,za+960),(y2+.6,zb+zb*0+330),(y2+.6,zb+200),(y1-.18,za+890))])).extrude(V(1360,0,0)); MK=[MB*schuif(u*1000,0,0) for u in KB]
 reeks('Noordvleugel kapel - romp',ka.cut(box(-450,450,y1*1000-50,y1*1000+60,za+130,za+830)),MK,D2,'wit'); reeks('Noordvleugel kapel - raam',comp([box(-450,450,y1*1000+10,y1*1000+50,za+130,za+830).cut([box(a,b,0,9e3,za+190,za+770) for a,b in((-400,-25),(25,400))])]),MK,D2,'wit'); reeks('Noordvleugel kapel - glas',box(-450,450,y1*1000+40,y1*1000+46,za+130,za+830),MK,D2,'glas'); reeks('Noordvleugel kapel - pannendak',kd,MK,D2,'pan')
 # ronde traptoren in de hoek [O][L]
